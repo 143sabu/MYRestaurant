@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>University Cafeteria Online Ordering System</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- HEADER / NAVBAR -->
+    <header class="top-bar">
+        <div class="brand">
+            <span class="logo">🍽️</span>
+            <div>
+                <h1>University Cafeteria</h1>
+                <p>Online Ordering System</p>
+            </div>
+        </div>
+
+        <nav class="nav-links">
+            <a href="#hero">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#cart">Cart</a>
+            <a href="#order">Order</a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero">
+        <div class="hero-text">
+            <h2>Skip the Queue. Order Online.</h2>
+            <p>Students can browse the menu, add food to cart, and place orders for pickup from the university cafeteria.</p>
+            <button class="primary-btn" onclick="scrollToMenu()">View Today’s Menu</button>
+        </div>
+        <div class="hero-card">
+            <h3>Today's Cafeteria Timings</h3>
+            <p><strong>Breakfast:</strong> 08:00 – 10:00</p>
+            <p><strong>Lunch:</strong> 12:00 – 14:30</p>
+            <p><strong>Dinner:</strong> 18:00 – 20:30</p>
+            <p class="note">Last online order: 15 minutes before closing time.</p>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section id="menu" class="menu-section">
+        <div class="section-header">
+            <h2>Menu</h2>
+            <p>Select items to add to your cart.</p>
+        </div>
+
+        <!-- CATEGORY FILTERS -->
+        <div class="filters">
+            <button class="filter-btn active" data-category="All">All</button>
+            <button class="filter-btn" data-category="Breakfast">Breakfast</button>
+            <button class="filter-btn" data-category="Mains">Mains</button>
+            <button class="filter-btn" data-category="Snacks">Snacks</button>
+            <button class="filter-btn" data-category="Drinks">Drinks</button>
+        </div>
+
+        <!-- MENU GRID RENDERED BY JS -->
+        <div id="menuItems" class="menu-grid">
+            <!-- JS will insert food cards here -->
+        </div>
+    </section>
+
+    <!-- CART SECTION -->
+    <section id="cart" class="cart-section">
+        <div class="section-header">
+            <h2>Your Cart</h2>
+            <p>Review items before placing your order.</p>
+        </div>
+
+        <div class="cart-layout">
+            <div class="cart-items">
+                <div id="cartItems">
+                    <!-- JS will render cart items here -->
+                </div>
+                <p id="emptyCartMsg" class="empty-cart">Your cart is empty. Add some food from the menu.</p>
+            </div>
+
+            <aside class="cart-summary">
+                <h3>Order Summary</h3>
+                <div class="summary-row">
+                    <span>Items:</span>
+                    <span id="summaryItems">0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="summarySubtotal">₩0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Service Charge (5%):</span>
+                    <span id="summaryService">₩0</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span id="summaryTotal">₩0</span>
+                </div>
+
+                <button class="secondary-btn" onclick="clearCart()">Clear Cart</button>
+                <button class="primary-btn" onclick="scrollToOrder()">Proceed to Order</button>
+            </aside>
+        </div>
+    </section>
+
+    <!-- ORDER / CHECKOUT SECTION -->
+    <section id="order" class="order-section">
+        <div class="section-header">
+            <h2>Student Order Details</h2>
+            <p>Fill in your information and submit your order.</p>
+        </div>
+
+        <form id="orderForm" class="order-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="studentName">Student Name</label>
+                    <input type="text" id="studentName" required placeholder="e.g. Simanto Ahamed Sany" />
+                </div>
+
+                <div class="form-group">
+                    <label for="studentId">Student ID</label>
+                    <input type="text" id="studentId" required placeholder="e.g. 2023-00123" />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="department">Department / Program</label>
+                    <input type="text" id="department" placeholder="e.g. Hotel Management" />
+                </div>
+
+                <div class="form-group">
+                    <label for="pickupTime">Preferred Pickup Time</label>
+                    <input type="time" id="pickupTime" required />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="paymentMethod">Payment Method</label>
+                    <select id="paymentMethod" required>
+                        <option value="">Select payment method</option>
+                        <option value="Card at Counter">Card at Counter</option>
+                        <option value="Cash at Counter">Cash at Counter</option>
+                        <option value="University Wallet">University Wallet</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Special Notes (Optional)</label>
+                    <textarea id="notes" rows="3" placeholder="e.g. No cheese, extra spicy, no onions"></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="primary-btn full-width">Place Order</button>
+            <p class="form-note">After clicking “Place Order”, your request will be sent to the cafeteria system (prototype demo).</p>
+        </form>
+    </section>
+
+    <!-- ORDER SUCCESS MODAL -->
+    <div id="orderSuccessModal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Order Placed Successfully 🎉</h3>
+            <p id="orderSuccessText">
+                Thank you! Your order has been recorded. Please pick it up from the cafeteria at your selected time.
+            </p>
+            <button class="primary-btn" onclick="closeSuccessModal()">OK</button>
+        </div>
+    </div>
+
+    <!-- PAGE FOOTER -->
+    <footer class="footer">
+        <p>University Cafeteria Online Ordering System &copy; 2025</p>
+        <p class="footer-sub">Student Project – Frontend Prototype (Menu, Cart & Order Form)</p>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
